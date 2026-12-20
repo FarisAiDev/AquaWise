@@ -1,39 +1,54 @@
 # AquaWise: Smart Irrigation Under Uncertainty
 
-CS3081 Artificial Intelligence, Effat College of Engineering, Fall 2026
-Instructor: Dr Naila Marir
-Group: [X], Section: [1 / 2]
+**Course:** CS3081 – Artificial Intelligence  
+**University:** Effat University – College of Engineering  
+**Semester:** Fall 2026  
+**Instructor:** Dr. Naila Marir  
+**Group:** 3  
+**Section:** 2  
 
-## Links
+## Project Links
 
-- GitHub: [paste link]
-- Video (5 minutes maximum): [paste link]
+- GitHub: https://github.com/FarisAiDev/AquaWise
+- Video Presentation: Pending
 
-## About the project
+## About the Project
 
-Fixed irrigation schedules waste water, but smarter control is hard because soil sensors are noisy, rain forecasts are often wrong and some readings are missing. AquaWise decides how much to irrigate each day (0, 10, 20 or 30 mm) with a Bayesian network that infers the true soil moisture and the chance of rain, a Markov decision process (45 states) solved by value iteration, and a rule-based safety filter. Over 270 simulated 90-day wheat seasons it uses 74.6 % less water than a fixed schedule, and its cost per season is 5.9 against 14.7 for a simple threshold-rule baseline.
+AquaWise is an intelligent irrigation decision-support system designed to reduce unnecessary water consumption while maintaining suitable soil moisture levels under uncertain environmental conditions.
 
-## How to install
+The system combines three artificial intelligence techniques:
+
+- Bayesian Networks for reasoning under uncertainty.
+- Markov Decision Processes (MDPs) for irrigation decision-making.
+- Rule-based reasoning for safety checks.
+
+AquaWise selects daily irrigation actions of 0, 10, 20, or 30 mm based on estimated soil moisture, rainfall probability, and crop growth stage.
+
+## Installation
+
+Install the required Python libraries:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## How to run the demo
+## Running the Project
+
+Run the standard demonstration:
 
 ```bash
 python demo.py
 ```
 
-You should see: the first 10 days of one season (mixed weather, high sensor noise). Each row shows the noisy sensor reading, the rain forecast, the agent's belief (expected moisture and P(rain)), the water it chose, what a perfect-information oracle would choose, and the true moisture. At the end it compares water used, days in the optimal moisture band and oracle match for the fixed schedule, the rule baseline, AquaWise and the oracle.
-
-Difficult case (20 % of soil readings missing, hot dry weather, high noise). Missing readings show as `--`:
+Run a difficult scenario with high sensor noise and 20% missing sensor readings:
 
 ```bash
 python demo.py --scenario dry_hot --noise high --sensor-missing 0.2 --seed 10
 ```
 
-## Reproduce every number in the report
+The demonstration displays sensor readings, rainfall forecasts, estimated soil conditions, irrigation decisions, and performance comparisons.
+
+## Reproducing the Experimental Results
 
 ```bash
 python test_simulator.py
@@ -43,31 +58,87 @@ python plots.py
 python tables.py
 ```
 
-This runs 30 seeds x 3 weather scenarios x 3 noise levels for 5 policies (under 30 seconds) and writes `results/summary.csv`, `results/RESULTS.md`, `results/table_main.tex` and the figures in `results/figures/`.
+Supplementary tomato crop evaluations:
 
-## Project files
+```bash
+python evaluate.py --crop tomato --out results_tomato
+python evaluate.py --crop tomato --sensor-missing 0.2 --out results_tomato_missing20
+```
 
-| File | What it does |
+The standard evaluation uses 30 random seeds, three weather scenarios, three sensor noise levels, and five irrigation policies.
+
+## Experimental Results
+
+The following results were verified across 270 simulated wheat seasons per policy.
+
+| Performance Metric | AquaWise |
+|---|---:|
+| Average irrigation water | 152.48 mm |
+| Fixed-schedule irrigation | 600 mm |
+| Water savings | 74.59% |
+| Days within optimal moisture range | 76.01% |
+| Oracle agreement | 92.99% |
+| Average seasonal cost | 5.90 |
+
+AquaWise substantially reduced irrigation water consumption compared with the fixed-schedule baseline.
+
+Under the difficult scenario involving high sensor noise and 20% missing readings, AquaWise achieved 70.20% target-band compliance and 91.80% oracle agreement. The 90% moisture compliance target was not achieved, identifying an opportunity for further improvement.
+
+All eight supplied unit tests passed during verification.
+
+## Repository Structure
+
+| File or Folder | Purpose |
 |---|---|
-| `bayes_net.py` | Dynamic Bayesian network, exact inference over true moisture, rain and weather regime |
-| `discretizer.py` | Belief to one of 45 MDP states (5 moisture x 3 rain x 3 growth stages) |
-| `mdp_policy.py` | Monte-Carlo transition model, value iteration (gamma 0.95) |
-| `safety_filter.py` | Three rules: drought guard, rain skip, overflow cap |
-| `agent.py` | Connects the four modules: evidence, belief, state, action, safety check |
-| `simulator.py`, `config.py` | Farm simulator (daily soil water balance) and all constants |
-| `policies.py` | Baselines: B1 fixed schedule, B2 threshold rule, B3 MDP without the Bayesian network, and the oracle |
-| `evaluate.py`, `plots.py`, `tables.py`, `demo.py` | Experiments, figures, tables, demo |
-| `AI_USE_LOG.md` | Which files were written with AI |
+| `agent.py` | Integrates the AI decision-making components |
+| `bayes_net.py` | Bayesian inference under uncertainty |
+| `config.py` | System settings and configuration |
+| `demo.py` | Project demonstration |
+| `discretizer.py` | Converts beliefs into discrete MDP states |
+| `evaluate.py` | Experimental evaluation |
+| `mdp_policy.py` | MDP model and value iteration |
+| `plots.py` | Generates experimental graphs |
+| `policies.py` | Baseline irrigation policies |
+| `safety_filter.py` | Rule-based irrigation safety checks |
+| `simulator.py` | Simulates soil moisture and environmental conditions |
+| `tables.py` | Generates results tables |
+| `test_simulator.py` | System testing |
+| `requirements.txt` | Required Python libraries |
+| `results/` | Standard experimental results and figures |
+| `results_missing20/` | Missing-sensor experimental results |
+| `AI_USE_LOG.md` | AI assistance and development disclosure |
 
-## Libraries
+## Technologies Used
 
-numpy, pandas, matplotlib, tabulate (all in `requirements.txt`). Python 3.9 or newer.
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Tabulate
+- Bayesian Networks
+- Markov Decision Processes
+- Value Iteration
+- Rule-Based Reasoning
 
-## Team
+## Team Members
 
-| Name | Student ID | What she or he did |
-|---|---|---|
-| [Student 1] | [ID] | [work] |
-| [Student 2] | [ID] | [work] |
-| [Student 3] | [ID] | [work] |
-| [Student 4] | [ID] | [work] |
+| Team Member | Contribution |
+|---|---|
+| Faris Almahdi | Project leadership, primary contribution, and overall coordination |
+| Abdullah Alqurshi | Code follow-up and implementation review |
+| Farah Shetaiwi | Project support and report preparation |
+
+## AI Assistance
+
+AI assistance was used during development and documentation preparation. The supplied `AI_USE_LOG.md` documents Claude's contributions to the support code and core implementations. ChatGPT assisted with results verification and preparation of project documentation.
+
+The course's AI-generated-content limit has not been independently verified.
+
+## Conclusion
+
+AquaWise demonstrates how classical artificial intelligence techniques can support intelligent irrigation decisions under uncertainty. The experimental results show substantial water savings and strong decision agreement with the oracle, while highlighting opportunities to improve moisture compliance under challenging environmental conditions.
+
+---
+
+CS3081 Artificial Intelligence – Final Project  
+Effat University | Group 3 | Section 2 | Fall 2026
