@@ -16,11 +16,11 @@
 
 AquaWise is an intelligent irrigation decision-support system designed to reduce unnecessary water consumption while maintaining suitable soil moisture levels under uncertain environmental conditions.
 
-The system combines three artificial intelligence techniques:
+The system combines three classical artificial intelligence techniques:
 
 - Bayesian Networks for reasoning under uncertainty.
 - Markov Decision Processes (MDPs) for irrigation decision-making.
-- Rule-based reasoning for safety checks.
+- Rule-based reasoning for irrigation safety checks.
 
 AquaWise selects daily irrigation actions of 0, 10, 20, or 30 mm based on estimated soil moisture, rainfall probability, and crop growth stage.
 
@@ -40,7 +40,7 @@ Run the standard demonstration:
 python demo.py
 ```
 
-Run a difficult scenario with high sensor noise and 20% missing sensor readings:
+Run a difficult scenario with high sensor noise and 20% missing soil sensor readings:
 
 ```bash
 python demo.py --scenario dry_hot --noise high --sensor-missing 0.2 --seed 10
@@ -82,9 +82,9 @@ The following results were verified across 270 simulated wheat seasons per polic
 
 AquaWise substantially reduced irrigation water consumption compared with the fixed-schedule baseline.
 
-Under the difficult scenario involving high sensor noise and 20% missing readings, AquaWise achieved 70.20% target-band compliance and 91.80% oracle agreement. The 90% moisture compliance target was not achieved, identifying an opportunity for further improvement.
+Under the difficult scenario involving high sensor noise and 20% missing readings, AquaWise achieved 70.20% target-band compliance and 91.80% oracle agreement. The 90% moisture compliance target was not achieved, identifying an opportunity for future improvement.
 
-All eight supplied unit tests passed during verification.
+All eight supplied tests passed during verification.
 
 ## Repository Structure
 
@@ -106,7 +106,7 @@ All eight supplied unit tests passed during verification.
 | `requirements.txt` | Required Python libraries |
 | `results/` | Standard experimental results and figures |
 | `results_missing20/` | Missing-sensor experimental results |
-| `AI_USE_LOG.md` | AI assistance and development disclosure |
+| `AI_USE_LOG.md` | AI assistance and contribution record |
 
 ## Technologies Used
 
@@ -124,15 +124,15 @@ All eight supplied unit tests passed during verification.
 
 | Team Member | Contribution |
 |---|---|
-| Faris Almahdi | Project leadership, primary contribution, and overall coordination |
+| Faris Almahdi | Project lead and primary contributor; overall coordination |
 | Abdullah Alqurshi | Code follow-up and implementation review |
 | Farah Shetaiwi | Project support and report preparation |
 
 ## AI Assistance
 
-AI assistance was used during development and documentation preparation. The supplied `AI_USE_LOG.md` documents Claude's contributions to the support code and core implementations. ChatGPT assisted with results verification and preparation of project documentation.
+Group 3 developed and implemented the AquaWise source code, as confirmed by the team. Claude and Gemini were used for brainstorming only. ChatGPT assisted with code inspection, experimental verification (including supplementary tomato evaluation), results interpretation, drafting and formatting the report, presentation slides, poster and README, and preparing figures. Elicit and IEEE Xplore were used for literature discovery.
 
-The course's AI-generated-content limit has not been independently verified.
+Compliance with the course's 25% AI-generated-content limit per part has not been independently verified.
 
 ## Conclusion
 
