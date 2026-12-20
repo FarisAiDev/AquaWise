@@ -9,7 +9,6 @@
 
 Group 3 developed and implemented the AquaWise source code, as confirmed by the team. Claude and Gemini were used for brainstorming only. ChatGPT assisted with code inspection, experimental verification (including supplementary tomato evaluation), results interpretation, drafting and formatting the report, presentation slides, poster and README, and preparing figures. Elicit and IEEE Xplore were used for literature discovery.
 
-Compliance with the course's 25% AI-generated-content limit per part has not been independently verified.
 
 ## Source Code Contributions
 
