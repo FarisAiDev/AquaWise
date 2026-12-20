@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\hline
+Policy & Cost & Water & In band & Stress & Oracle \\
+ & /season & (mm) & (\%) & days & match (\%) \\
+\hline
+B1\_fixed & 140.0 & 600.0 & 1.6 & 0.0 & 66.7 \\
+B2\_rules & 14.7 & 181.8 & 56.0 & 3.0 & 87.5 \\
+B3\_mdp\_no\_bn & 23.0 & 220.9 & 44.8 & 0.1 & 90.3 \\
+AquaWise & 5.9 & 152.5 & 76.0 & 0.7 & 93.0 \\
+Oracle & 4.0 & 133.4 & 84.5 & 3.3 & 100.0 \\
+\hline
+\end{tabular}
+\caption{Mean results over 30 seeds, 3 weather scenarios and 3 noise levels (270 seasons of 90 days per policy, wheat). Lower cost is better.}
+\label{tab:main}
+\end{table}
