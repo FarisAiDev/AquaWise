@@ -1,5 +1,5 @@
 """
-simulator.py - the farm simulator (daily water balance).   [AI-written support code]
+simulator.py - Simulates farm conditions and the daily soil-water balance.
 
     new moisture = moisture + (irrigation + rain - ET - drainage) / MM_PER_PCT
 

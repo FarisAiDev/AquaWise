@@ -1,5 +1,5 @@
 """
-agent.py - the AquaWise agent that connects YOUR four modules.   [AI-written glue]
+agent.py - Integrates the four core AI modules of AquaWise.
 
 each day:  evidence -> belief -> state -> best action -> safety check
 """

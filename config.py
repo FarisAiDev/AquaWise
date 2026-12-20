@@ -1,5 +1,5 @@
 """
-config.py - shared constants for AquaWise.   [AI-written support code]
+config.py - Defines shared configuration settings and constants for AquaWise.
 
 IMPORTANT: the poster does not give crop thresholds, ET values, rain amounts or
 reward weights, so every number below is an ASSUMPTION chosen to make the

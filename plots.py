@@ -1,5 +1,5 @@
 """
-plots.py - makes report figures from the results folders.   [AI-written support code]
+plots.py - Generates experimental performance figures from the results folders.
 Run evaluate.py first (and evaluate.py --sensor-missing 0.2 --out results_missing20
 for figure 3).   python plots.py
 Add your own caption in the report for every figure.

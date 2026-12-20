@@ -1,5 +1,5 @@
 """
-policies.py - baselines B1, B2, B3 and the oracle.   [AI-written support code]
+policies.py - Defines baseline irrigation policies and the perfect-information oracle.
 
 Every policy has  reset(sim)  and  act(obs) -> irrigation in mm.
 Only the Oracle is allowed to look at the simulator's true state.

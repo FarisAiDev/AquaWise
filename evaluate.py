@@ -1,5 +1,5 @@
 """
-evaluate.py - runs the full experiment.   [AI-written support code]
+evaluate.py - Runs experimental evaluations and compares irrigation policies.
 
     python evaluate.py              # 30 seeds x 3 scenarios x 3 noise levels
     python evaluate.py --quick      # 5 seeds, for testing

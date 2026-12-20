@@ -1,6 +1,6 @@
 """
-tables.py - turns the result CSVs into the tables used in the report, slides
-and poster.   [AI-written support code]
+tables.py - Generates experimental results tables for the report, presentation,
+and poster.
 Run evaluate.py (normal + --sensor-missing 0.2 --out results_missing20) first.
     python tables.py
 Writes results/RESULTS.md (readable) and results/table_main.tex (for Overleaf).

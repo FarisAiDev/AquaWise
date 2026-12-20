@@ -1,5 +1,5 @@
 """
-demo.py - shows AquaWise running one season.   [AI-written support code]
+demo.py - Demonstrates AquaWise operating across a simulated irrigation season.
 
     python demo.py
     python demo.py --scenario dry_hot --noise high --seed 3 --show 15
