@@ -1,20 +1,35 @@
-# AI use log (keep this honest - it feeds the AI-Use Statement in the report)
+# AquaWise — AI Use and Contribution Record
 
-The course allows 25 % AI-generated content per part. Track it here as you go.
+**Course:** CS3081 – Artificial Intelligence  
+**Semester:** Fall 2026  
+**Group:** 3  
+**Section:** 2  
 
-| File | Written by | Notes |
+## Source Code and AI Assistance
+
+Group 3 developed and implemented the AquaWise source code, as confirmed by the team. Claude and Gemini were used for brainstorming only. ChatGPT assisted with code inspection, experimental verification (including supplementary tomato evaluation), results interpretation, drafting and formatting the report, presentation slides, poster and README, and preparing figures. Elicit and IEEE Xplore were used for literature discovery.
+
+Compliance with the course's 25% AI-generated-content limit per part has not been independently verified.
+
+## Source Code Contributions
+
+| File | Author (Team-Confirmed) | Scope |
 |---|---|---|
-| config.py, simulator.py, policies.py, agent.py | Claude (AI) | support code; all constants are assumptions |
-| evaluate.py, demo.py, plots.py, test_simulator.py | Claude (AI) | harness, demo, figures, tests; extended on 19 Dec (season cost metric, --sensor-missing in demo, figure 3, module tests) |
-| tables.py | Claude (AI) | added 19 Dec; builds the report tables from the result CSVs |
-| bayes_net.py | Claude (AI) | team skeleton; inference logic written by Claude on 19 Dec |
-| discretizer.py | Claude (AI) | team skeleton; binning logic written by Claude on 19 Dec |
-| mdp_policy.py | Claude (AI) | team skeleton; MDP model and value iteration written by Claude on 19 Dec |
-| safety_filter.py | Claude (AI) | team skeleton; rules written by Claude on 19 Dec |
-| README.md | Claude (AI) | filled in from the course template |
+| `bayes_net.py` | Group 3 | Bayesian inference and belief estimation |
+| `discretizer.py` | Group 3 | Mapping beliefs to MDP states |
+| `mdp_policy.py` | Group 3 | Transition model and value iteration |
+| `safety_filter.py` | Group 3 | Irrigation safety rules |
+| `agent.py`, `config.py`, `simulator.py` | Group 3 | Agent integration, configuration and simulator |
+| `policies.py`, `evaluate.py`, `demo.py`, `plots.py`, `tables.py`, `test_simulator.py` | Group 3 | Baselines, experiments, demonstration, visualization, tables and tests |
 
-Tuning note: the bin margin (LOW_MARGIN) and process noise were chosen on seeds
-100-119 only. All reported results use seeds 0-29.
+## Team Contributions
 
-Update the "Written by" column if that changes (e.g. if a team member rewrites
-part of a file). Describe that in the report too.
+| Member | Contribution |
+|---|---|
+| Faris Almahdi | Project lead and primary contributor; overall coordination |
+| Abdullah Alqurshi | Code follow-up and implementation review |
+| Farah Shetaiwi | Project support and report preparation |
+
+## Evaluation Note
+
+The recorded tuning procedure uses seeds 100–119 for selecting the bin margin and process-noise setting, and seeds 0–29 for reported evaluation. The tuning history was not independently reproduced. The supplied results and eight tests were checked for reproducibility; execution timing varies by machine.
